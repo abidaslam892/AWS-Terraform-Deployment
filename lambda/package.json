@@ -1,0 +1,29 @@
+{
+  "name": "amazon-cloud-project-lambda",
+  "version": "1.0.0",
+  "description": "Lambda functions for Amazon Cloud Project",
+  "main": "api-handler.js",
+  "scripts": {
+    "test": "jest",
+    "package": "zip -r lambda-deployment.zip .",
+    "deploy": "aws lambda update-function-code --function-name amazon-cloud-project-api --zip-file fileb://lambda-deployment.zip"
+  },
+  "keywords": [
+    "aws",
+    "lambda",
+    "serverless",
+    "api",
+    "cloud"
+  ],
+  "author": "Amazon Cloud Project Team",
+  "license": "MIT",
+  "dependencies": {
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,134 @@
+{
+    "folders": [
+        {
+            "name": "Amazon Cloud Project",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.exclude": {
+            "**/.git": true,
+            "**/.svn": true,
+            "**/.hg": true,
+            "**/CVS": true,
+            "**/.DS_Store": true,
+            "**/Thumbs.db": true,
+            "**/.terraform": true,
+            "**/node_modules": true,
+            "**/*.tfstate": true,
+            "**/*.tfstate.*": true
+        },
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": true,
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "yaml.schemas": {
+            "https://raw.githubusercontent.com/aws/aws-cloudformation-template-schema/master/src/main/resources/aws-cloudformation-template-schema.json": [
+                "cloudformation/*.yaml",
+                "cloudformation/*.yml"
+            ]
+        },
+        "files.associations": {
+            "*.tf": "terraform",
+            "*.tfvars": "terraform",
+            "*.yaml": "yaml",
+            "*.yml": "yaml"
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "hashicorp.terraform",
+            "ms-vscode.vscode-json",
+            "redhat.vscode-yaml",
+            "ms-python.python",
+            "ms-vscode.powershell",
+            "amazonwebservices.aws-toolkit-vscode",
+            "ms-azuretools.vscode-docker"
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": []
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Setup AWS Environment",
+                "type": "shell",
+                "command": "./scripts/setup-aws-environment.sh",
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Deploy Infrastructure (Dev)",
+                "type": "shell",
+                "command": "./scripts/deploy-infrastructure.sh",
+                "args": ["dev", "apply"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Deploy Applications (Dev)",
+                "type": "shell",
+                "command": "./scripts/deploy-applications.sh",
+                "args": ["dev"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Terraform Plan",
+                "type": "shell",
+                "command": "terraform",
+                "args": ["plan"],
+                "options": {
+                    "cwd": "${workspaceFolder}/terraform"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Terraform Apply",
+                "type": "shell",
+                "command": "terraform",
+                "args": ["apply", "-auto-approve"],
+                "options": {
+                    "cwd": "${workspaceFolder}/terraform"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            }
+        ]
+    }
+}
